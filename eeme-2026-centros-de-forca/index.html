@@ -1,5 +1,28 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>Centros de Força</title>
+<!doctype html><html lang="pt-br"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+  <title>Centros de Força | Grupo Rita de Cássia de Estudos Espíritas</title>
+  <meta name="description" content="Os sete chakras da tradição oriental e os centros vitais descritos por André Luiz, reunidos em um só lugar: nome em sânscrito, radiações, cor e frequência, localização, correlação com o corpo físico e os sons‑semente.">
+
+  <link rel="icon" sizes="192x192" href="/favicon.png" type="image/png">
+  <link rel="shortcut icon" href="/shortcut-icon.png" type="image/png">
+  <link rel="apple-touch-icon" href="/favicon.png" type="image/png">
+
+  <!-- Open Graph Meta Tags -->
+  <meta property="og:url" content="https://g.rita.org.br/eeme-2026-centros-de-forca">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Centros de Força | Grupo Rita de Cássia de Estudos Espíritas">
+  <meta property="og:description" content="Os sete chakras da tradição oriental e os centros vitais descritos por André Luiz, reunidos em um só lugar: nome em sânscrito, radiações, cor e frequência, localização, correlação com o corpo físico e os sons‑semente.">
+  <meta property="og:image" content="https://g.rita.org.br/eeme-2026-centros-de-forca/og.png">
+  <meta property="og:image:width" content="1920">
+  <meta property="og:image:height" content="1080">
+
+  <!-- Twitter Meta Tags -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="twitter:domain" content="rita.org.br">
+  <meta property="twitter:url" content="https://g.rita.org.br/eeme-2026-centros-de-forca">
+  <meta name="twitter:title" content="Centros de Força | Grupo Rita de Cássia de Estudos Espíritas">
+  <meta name="twitter:description" content="Os sete chakras da tradição oriental e os centros vitais descritos por André Luiz, reunidos em um só lugar: nome em sânscrito, radiações, cor e frequência, localização, correlação com o corpo físico e os sons‑semente.">
+  <meta name="twitter:image" content="https://g.rita.org.br/eeme-2026-centros-de-forca/og.png">
+</head><body>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Figtree:wght@400;500;600;700&display=swap">
 <style>
 /* Layout: figura humana à esquerda com os oito centros clicáveis; painel de estudo à direita;
@@ -156,8 +179,15 @@ td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
 .quote-big{font-family:var(--display);font-size:1.12rem;line-height:1.55;font-style:italic}
 footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-size:.82rem;color:var(--muted)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.site-header{text-align:center;padding:16px 16px 0;font-size:.9rem}
+.site-header img{display:inline-block;margin-bottom:4px}
+.site-footer-logo{display:block;margin-top:16px;text-align:right}
 </style>
 
+<header class="site-header">
+  <a href="https://www.rita.org.br" target="_top"><img src="/eeme-2026-centros-de-forca/logo-rita.png" alt="Grupo Rita de Cássia" width="120" height="45" fetchpriority="high"></a><br>
+  <a href="https://www.rita.org.br" target="_top">← Retornar para o site</a>
+</header>
 <div class="wrap">
 <header class="top">
   <div>
@@ -289,7 +319,7 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-si
   </div>
 </section>
 
-<footer>Conteúdo consolidado a partir do material de estudo “Centros de Força” (EME 2026), da escala dos sete chakras e do manuscrito com os sons‑semente. Nota do manuscrito: a faixa do Sahasrara foi corrigida à mão de 780 para 750 THz.</footer>
+<footer>Conteúdo consolidado a partir do material de estudo “Centros de Força” (EME 2026), da escala dos sete chakras e do manuscrito com os sons‑semente. Nota do manuscrito: a faixa do Sahasrara foi corrigida à mão de 780 para 750 THz.<span class="site-footer-logo"><a href="https://www.rita.org.br" target="_top"><img src="/eeme-2026-centros-de-forca/logo-rita.png" alt="Grupo Rita de Cássia" width="60" height="22"></a></span></footer>
 </div>
 
 <script>
@@ -417,7 +447,8 @@ CENTERS.forEach((c,i)=>{
     <circle cx="${x}" cy="${y}" r="26" fill="${c.color}" opacity=".10"/>
     <circle class="core" cx="${x}" cy="${y}" r="8" fill="${c.color}"/>
     <text x="${lx}" y="${y+4}">${c.name.split(' |')[0]}</text>`;
-  g.addEventListener('click',()=>select(i));
+  // no mobile o painel fica abaixo da figura, então rola até ele
+  g.addEventListener('click',()=>select(i,{scroll:matchMedia('(max-width:820px)').matches}));
   g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select(i);}});
   dots.appendChild(g);
 });
