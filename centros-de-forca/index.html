@@ -1,0 +1,539 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Centros de Força</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: figura humana à esquerda com os oito centros clicáveis; painel de estudo à direita;
+   abaixo, a escala do espectro (em THz, em proporção real), os sons‑semente, o quadro comparativo e as fontes. */
+:root{
+  --bg:#f4f2f7;          /* lilás‑cinza muito claro */
+  --surface:#ffffff;
+  --surface-2:#ebe8f1;
+  --fg:#211c30;
+  --muted:#6a6380;
+  --line:#d9d4e3;
+  --accent:#4b3f8f;      /* índigo profundo da tradição */
+  --accent-soft:#e6e1f5;
+  --glow:rgba(75,63,143,.18);
+  --body-fill:#e4e0ec;
+  --body-stroke:#b9b2cc;
+  --display:"Spectral",Georgia,"Times New Roman",serif;
+  --sans:"Figtree","Segoe UI",system-ui,-apple-system,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#15121f;--surface:#1f1a2d;--surface-2:#27213a;--fg:#ece8f4;--muted:#a69fbb;
+    --line:#3a3350;--accent:#b4a6f0;--accent-soft:#2c2547;--glow:rgba(180,166,240,.22);
+    --body-fill:#262038;--body-stroke:#4a425f;color-scheme:dark
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15121f;--surface:#1f1a2d;--surface-2:#27213a;--fg:#ece8f4;--muted:#a69fbb;
+  --line:#3a3350;--accent:#b4a6f0;--accent-soft:#2c2547;--glow:rgba(180,166,240,.22);
+  --body-fill:#262038;--body-stroke:#4a425f;color-scheme:dark
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:16px;line-height:1.55;margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:20px;padding-block:28px 64px}
+h1,h2,h3{font-family:var(--display);font-weight:500;text-wrap:balance;margin:0}
+h1{font-size:clamp(2.2rem,5vw,3.6rem);line-height:1.05;letter-spacing:-.01em}
+h2{font-size:clamp(1.5rem,3vw,2.1rem);margin-bottom:.35em}
+h3{font-size:1.25rem}
+p{margin:0}
+.eyebrow{font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.lede{font-size:1.1rem;color:var(--muted);max-width:62ch;margin-top:.9rem}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+
+header.top{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-end;justify-content:space-between;padding-bottom:28px;border-bottom:1px solid var(--line)}
+.top .meta{font-size:.85rem;color:var(--muted);text-align:right;line-height:1.5}
+@media (max-width:640px){.top .meta{text-align:left}}
+
+/* ---------- explorador ---------- */
+.explorer{display:grid;grid-template-columns:minmax(260px,340px) 1fr;gap:28px;margin-top:36px;align-items:start}
+@media (max-width:820px){.explorer{grid-template-columns:1fr}}
+.figure{position:sticky;top:env(safe-area-inset-top,0px);background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px 14px 10px}
+@media (max-width:820px){.figure{position:static}}
+.figure svg{width:100%;height:auto;display:block;max-width:100%}
+.figure .hint{font-size:.78rem;color:var(--muted);text-align:center;margin-top:6px}
+.center-dot{cursor:pointer}
+.center-dot circle.ring{fill:none;stroke-width:1.5;opacity:.0;transition:opacity .25s,r .25s}
+.center-dot circle.core{stroke:var(--surface);stroke-width:2;transition:r .2s}
+.center-dot:hover circle.ring,.center-dot.active circle.ring{opacity:.9}
+.center-dot.active circle.core{r:11}
+.center-dot text{font-family:var(--sans);font-size:11px;font-weight:600;fill:var(--muted);pointer-events:none}
+.center-dot.active text{fill:var(--fg)}
+@media (prefers-reduced-motion:no-preference){
+  .center-dot.active circle.ring{animation:pulse 2.4s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:.35}50%{opacity:.95}}
+}
+
+.panel{min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.panel-head{padding:26px 28px 22px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,var(--c-soft) 0%,var(--surface) 100%);position:relative}
+.panel-head .num{font-family:var(--display);font-style:italic;color:var(--muted);font-size:1rem}
+.panel-head h2{font-size:clamp(1.8rem,3.4vw,2.6rem);margin:.1em 0 .15em}
+.sanskrit{font-family:var(--display);font-size:1.25rem;color:var(--fg)}
+.sanskrit em{color:var(--muted);font-style:italic}
+.swatch-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.chip{display:inline-flex;align-items:center;gap:8px;font-size:.84rem;font-weight:600;padding:6px 12px;border-radius:999px;background:var(--surface);border:1px solid var(--line)}
+.chip .sw{width:14px;height:14px;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px var(--c-soft)}
+.chip .lbl{font-weight:500;color:var(--muted)}
+.nav{position:absolute;right:18px;top:18px;display:flex;gap:6px}
+.nav button{appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--fg);width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:1rem;display:grid;place-items:center}
+.nav button:hover{background:var(--surface-2)}
+
+.tabs{display:flex;gap:4px;padding:10px 14px 0;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{appearance:none;border:0;background:transparent;color:var(--muted);font:600 .86rem var(--sans);padding:10px 12px;border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap;margin-bottom:-1px}
+.tab[aria-selected="true"]{color:var(--fg);border-bottom-color:var(--c)}
+.tab:hover{color:var(--fg)}
+.tabpanel{padding:22px 28px 28px}
+.tabpanel[hidden]{display:none}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px 22px;margin-bottom:22px}
+.fact{border-top:2px solid var(--line);padding-top:8px}
+.fact .k{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.fact .v{font-size:1.05rem;margin-top:2px}
+.fact .v.big{font-family:var(--display);font-size:1.9rem;line-height:1.1;font-variant-numeric:tabular-nums}
+.prose{max-width:66ch}
+.prose p+p{margin-top:.8em}
+.quotes{display:flex;flex-direction:column;gap:14px;max-width:70ch}
+.q{border-left:3px solid var(--c);padding:10px 16px;background:var(--surface-2);border-radius:0 10px 10px 0}
+.q p{font-family:var(--display);font-size:1.08rem;line-height:1.5}
+.q cite{display:block;margin-top:8px;font-size:.78rem;color:var(--muted);font-style:normal}
+.note{margin-top:18px;padding:14px 16px;border:1px dashed var(--line);border-radius:10px;font-size:.92rem;color:var(--muted);max-width:70ch}
+.note strong{color:var(--fg)}
+.organ-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.organ-list span{font-size:.86rem;padding:5px 11px;border-radius:8px;background:var(--surface-2);border:1px solid var(--line)}
+
+/* ---------- seções ---------- */
+section.block{margin-top:64px}
+.sec-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;margin-bottom:18px}
+.sec-head p{color:var(--muted);max-width:60ch}
+
+/* espectro */
+.spectrum{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px 22px 18px}
+.spec-svg{width:100%;height:auto;display:block}
+.spec-svg text{font-family:var(--sans);fill:var(--fg)}
+.spec-svg .tick{fill:var(--muted);font-size:11px;font-variant-numeric:tabular-nums}
+.spec-svg .band-lbl{font-size:12px;font-weight:600;cursor:pointer}
+.spec-svg .band{cursor:pointer;transition:opacity .2s}
+.spec-svg .band:hover{opacity:.85}
+.spec-svg .axis{stroke:var(--line)}
+.spec-svg .med{fill:var(--accent);font-size:11px;font-weight:600}
+.spec-legend{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:10px;font-size:.86rem;color:var(--muted)}
+.spec-legend b{color:var(--fg);font-weight:600}
+
+/* sons */
+.bija-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.bija{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 14px 14px;border-top:4px solid var(--c);cursor:pointer;transition:transform .15s,box-shadow .15s}
+.bija:hover{transform:translateY(-2px);box-shadow:0 8px 24px var(--glow)}
+.bija .snd{font-family:var(--display);font-size:2rem;line-height:1;font-weight:600}
+.bija .snd small{font-size:1rem;color:var(--muted);font-weight:400;margin-left:6px}
+.bija .nm{font-weight:600;margin-top:10px;font-size:.92rem}
+.bija .el{font-size:.8rem;color:var(--muted)}
+.bija .thz{font-size:.78rem;color:var(--muted);margin-top:6px;font-variant-numeric:tabular-nums}
+.bija .rad{font-size:.78rem;color:var(--muted);font-variant-numeric:tabular-nums}
+
+/* quadro */
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:900px;font-size:.88rem}
+th,td{padding:12px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+thead th{position:sticky;top:0;background:var(--surface-2);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);z-index:1}
+tbody th{font-weight:600;white-space:nowrap}
+tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:var(--surface-2)}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:middle}
+
+/* considerações e fontes */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media (max-width:760px){.two{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px 24px;min-width:0}
+.card h3{margin-bottom:10px}
+.card p+p{margin-top:.7em}
+.card ul{margin:8px 0 0;padding-left:1.1em}
+.card li{margin:.35em 0}
+.quote-big{font-family:var(--display);font-size:1.12rem;line-height:1.55;font-style:italic}
+footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-size:.82rem;color:var(--muted)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+
+<div class="wrap">
+<header class="top">
+  <div>
+    <p class="eyebrow">Medicina Espiritual · Estudo 2026</p>
+    <h1>Centros de Força</h1>
+    <p class="lede">Os sete chakras da tradição oriental e os centros vitais descritos por André Luiz, reunidos em um só lugar: nome em sânscrito, radiações, cor e frequência, localização, correlação com o corpo físico e os sons‑semente anotados à mão.</p>
+  </div>
+  <div class="meta">Material reunido em 07 SET 2026<br>Fonte principal: <em>As sete portas da alma</em>, Domingos Vaz do Cabo<br>Clique em um centro na figura, ou use ← →</div>
+</header>
+
+<!-- ===================== EXPLORADOR ===================== -->
+<div class="explorer">
+  <aside class="figure" aria-label="Figura humana com os centros de força">
+    <svg viewBox="0 0 300 560" role="img" aria-labelledby="figtitle" id="bodysvg">
+      <title id="figtitle">Localização dos oito centros de força no corpo</title>
+      <defs>
+        <radialGradient id="halo"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+      </defs>
+      <!-- silhueta -->
+      <g fill="var(--body-fill)" stroke="var(--body-stroke)" stroke-width="1.5">
+        <ellipse cx="150" cy="58" rx="30" ry="36"/>
+        <path d="M138 92 h24 v18 h-24z"/>
+        <path d="M102 118 Q150 100 198 118 L212 200 Q215 260 205 320 L200 330 L100 330 L95 320 Q85 260 88 200 Z"/>
+        <path d="M102 120 L74 138 Q58 160 56 220 L52 300 Q52 312 64 312 Q74 312 74 300 L84 230 L98 200 Z"/>
+        <path d="M198 120 L226 138 Q242 160 244 220 L248 300 Q248 312 236 312 Q226 312 226 300 L216 230 L202 200 Z"/>
+        <path d="M100 328 L108 420 L104 520 Q104 532 118 532 Q130 532 130 520 L140 420 L150 350 L160 420 L170 520 Q170 532 182 532 Q196 532 196 520 L192 420 L200 328 Z"/>
+      </g>
+      <!-- linha da coluna -->
+      <line x1="150" y1="110" x2="150" y2="330" stroke="var(--body-stroke)" stroke-dasharray="2 5"/>
+      <g id="dots"></g>
+    </svg>
+    <p class="hint">A posição é indicativa. O centro esplênico fica à esquerda do corpo (direita de quem olha).</p>
+  </aside>
+
+  <article class="panel" id="panel" aria-live="polite">
+    <div class="panel-head">
+      <div class="nav"><button type="button" id="prev" aria-label="Centro anterior (acima)">↑</button><button type="button" id="next" aria-label="Próximo centro (abaixo)">↓</button></div>
+      <p class="num" id="p-num"></p>
+      <h2 id="p-title"></h2>
+      <p class="sanskrit" id="p-sanskrit"></p>
+      <div class="swatch-row" id="p-chips"></div>
+    </div>
+    <div class="tabs" role="tablist" id="tabs">
+      <button class="tab" role="tab" data-tab="resumo" aria-selected="true">Resumo</button>
+      <button class="tab" role="tab" data-tab="corpo">Corpo físico</button>
+      <button class="tab" role="tab" data-tab="fontes">Nas obras de André Luiz</button>
+      <button class="tab" role="tab" data-tab="som">Som e vibração</button>
+    </div>
+    <div class="tabpanel" data-panel="resumo" id="tp-resumo"></div>
+    <div class="tabpanel" data-panel="corpo" id="tp-corpo" hidden></div>
+    <div class="tabpanel" data-panel="fontes" id="tp-fontes" hidden></div>
+    <div class="tabpanel" data-panel="som" id="tp-som" hidden></div>
+  </article>
+</div>
+
+<!-- ===================== ESPECTRO ===================== -->
+<section class="block" id="espectro">
+  <div class="sec-head">
+    <h2>Escala do espectro visível</h2>
+    <p>As cores dos chakras correspondem à frequência da luz, medida em terahertz. A régua abaixo está em proporção real: quanto mais à direita, maior a frequência vibratória.</p>
+  </div>
+  <div class="spectrum">
+    <svg class="spec-svg" viewBox="0 0 1000 215" role="img" aria-label="Escala de 400 a 750 THz com as faixas de cada chakra" id="specsvg"></svg>
+    <div class="spec-legend">
+      <span><b>432 – 528 THz</b> · faixa anotada para meditação</span>
+      <span><b>THz</b> = terahertz, unidade de frequência eletromagnética (“tremendously high frequency”)</span>
+      <span>O centro esplênico compartilha a faixa do laranja (480 – 500 THz), com predominância dessa cor.</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SONS ===================== -->
+<section class="block" id="sons">
+  <div class="sec-head">
+    <h2>Sons‑semente e frequências</h2>
+    <p>Do manuscrito: “um som‑semente (mantra bija), uma frequência vibracional: alinhar, ativar, desbloquear”. Ao lado de cada bija, a vogal correspondente em tupi‑guarani.</p>
+  </div>
+  <div class="bija-grid" id="bijas"></div>
+</section>
+
+<!-- ===================== QUADRO ===================== -->
+<section class="block" id="quadro">
+  <div class="sec-head">
+    <h2>Quadro comparativo</h2>
+    <p>Síntese dos oito centros, do coronário ao básico. Clique em uma linha para abrir o centro no explorador.</p>
+  </div>
+  <div class="tablewrap">
+    <table id="tbl">
+      <thead><tr><th>Centro</th><th>Sânscrito</th><th>Radiações</th><th>Cor · frequência</th><th>Localização</th><th>Correlação no corpo físico</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ===================== CONSIDERAÇÕES ===================== -->
+<section class="block" id="notas">
+  <div class="sec-head"><h2>Considerações importantes</h2></div>
+  <div class="two">
+    <div class="card">
+      <h3>Sobre o número de radiações</h3>
+      <p class="quote-big">“Não conhecemos ainda todos os fatores que determinam o número de raios de um chakra; mas é evidente que representam modalidades da energia primária, e antes que possamos afirmar algo mais sobre esse particular, será necessário fazer centenas de observações e comparações, repetidamente comprovadas.”</p>
+      <p style="color:var(--muted);font-size:.86rem;margin-top:10px">C. W. Leadbeater, <em>Os Chakras</em></p>
+    </div>
+    <div class="card">
+      <h3>Sobre a cor</h3>
+      <p>Refere‑se à frequência da luz no espectro visível, medida em THz. Quanto maior o valor em THz, maior é a frequência vibratória da luz. A frequência indica quantos ciclos ou vibrações ocorrem por segundo; por analogia, no som, corresponde ao número de vibrações sonoras por segundo.</p>
+      <p>A radiação terahertz (ou ondas T) é uma faixa do espectro eletromagnético situada entre as micro‑ondas e a luz infravermelha.</p>
+    </div>
+    <div class="card">
+      <h3>Gástrico e esplênico: um ou dois centros?</h3>
+      <p>Domingos Vaz do Cabo opta por abordar o Manipura Chakra como um centro único com dois aspectos complementares, o gástrico e o esplênico, “justamente para compreender melhor o processo saúde‑doença associado aos seus desequilíbrios”, em um modelo integrativo que une a sabedoria ancestral às observações espirituais contemporâneas.</p>
+      <p>André Luiz descreve os dois separadamente. O estudo mantém as duas colunas para preservar a descrição de André Luiz.</p>
+    </div>
+    <div class="card">
+      <h3>Bibliografia</h3>
+      <p class="eyebrow" style="margin-bottom:4px">Fontes</p>
+      <ul>
+        <li><em>As sete portas da alma. O papel dos Chakras na conquista do cuidado integral</em>, Domingos Vaz do Cabo</li>
+        <li><em>Os Chakras</em>, C. W. Leadbeater</li>
+        <li><em>Evolução em Dois Mundos</em> e <em>Entre a Terra e o Céu</em>, pelo Espírito André Luiz, psicografia de Francisco Cândido Xavier (e Waldo Vieira)</li>
+      </ul>
+      <p class="eyebrow" style="margin:14px 0 4px">Pesquisas complementares</p>
+      <ul>
+        <li><em>O passe como cura magnética</em>, Marlene Nobre</li>
+        <li><em>Da Alma ao corpo físico</em>, Décio Iandoli Júnior</li>
+        <li><em>Teoria dos Chakras</em>, Hiroshi Motoyama</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>Conteúdo consolidado a partir do material de estudo “Centros de Força” (EME 2026), da escala dos sete chakras e do manuscrito com os sons‑semente. Nota do manuscrito: a faixa do Sahasrara foi corrigida à mão de 780 para 750 THz.</footer>
+</div>
+
+<script>
+const EDM = 'Evolução em Dois Mundos — André Luiz (F. C. Xavier e W. Vieira)';
+const ETC = 'Entre a Terra e o Céu — André Luiz (F. C. Xavier), cap. 20, “Conflitos da alma”';
+const SPA = 'As sete portas da alma — Domingos Vaz do Cabo';
+
+const CENTERS = [
+ {id:'coronario',ord:'7º chakra',name:'Coronário',sanskrit:'Sahasrāra',meaning:'“mil” ou “infinito”; simbolizado pela flor de lótus de mil pétalas',
+  color:'#7b4fb5',soft:'rgba(123,79,181,.16)',colorName:'Violeta',colorNote:'última cor vibracional do espectro visível, a última que os olhos do corpo físico captam',thz:[670,750],rays:'960',raysNote:'radiações de energia primária, além de um núcleo subalterno de 12 raios, característica não observada em nenhum outro centro',
+  element:'Pensamento',bija:'Silêncio / OM',bijaNote:'ressonância contínua',tupi:'—',pos:[150,22],
+  location:'No ponto mais alto do centro da cabeça. Região central do cérebro, sede da mente.',
+  body:'Glândula pineal (epífise), considerada sede da alma e da consciência espiritual, e córtex pré‑frontal, centro da supraconsciência e da realização do nosso aspecto divino.',
+  organs:['Glândula pineal (epífise)','Córtex pré‑frontal','Sistema nervoso','Células do pensamento'],
+  summary:'Supervisiona os demais centros vitais, que obedecem ao impulso procedente do Espírito. Assimila os estímulos do Plano Superior e orienta forma, movimento, estabilidade e metabolismo orgânico. É o ponto de contato com o corpo mental e, por ele, com o corpo causal, envoltório do Espírito propriamente dito.',
+  extra:'É o centro de força coronário que se liga ao corpo mental. E este, por sua vez, ao corpo astral e ao duplo etérico, permitindo que o corpo físico exerça suas funções. (Domingos Vaz do Cabo)',
+  quotes:[
+   {t:'Regendo a atividade funcional dos órgãos relacionados pela fisiologia terrena, nele identificamos o centro coronário, instalado na região central do cérebro, sede da mente, centro que assimila os estímulos do Plano Superior e orienta forma, movimento, estabilidade, metabolismo orgânico e vida consciencial da alma encarnada ou desencarnada. Supervisiona os outros centros vitais, que obedecem ao impulso procedente do Espírito.',s:EDM+', 1ª parte, cap. 2, “Corpo espiritual”, item “Centros vitais”'},
+   {t:'Dele parte a corrente de energia vitalizante formada de estímulos espirituais com ação difusível sobre a matéria mental que o envolve, transmitindo aos demais centros da alma os reflexos vivos de nossos sentimentos, ideias e ações.',s:EDM+', 1ª parte, cap. 2'},
+   {t:'Grande assimilador das energias solares e das irradiações da Espiritualidade Superior; fornece energias de sustentação ao sistema nervoso e às células do pensamento.',s:ETC},
+   {t:'As células ligadas a esse centro são figurativamente apresentadas como “administradoras e artistas”, subordinadas às ordens mentais.',s:EDM+', 1ª parte, cap. 5, “Células e corpo espiritual”, item “Motores elétricos microscópicos”'}
+  ]},
+ {id:'frontal',ord:'6º chakra',name:'Frontal | Cerebral',sanskrit:'Ājñā',meaning:'dois significados simultâneos: sentir (órgãos dos sentidos, sobretudo a visão) e controlar (sistema nervoso autônomo e hipocampo)',
+  color:'#2f4aa8',soft:'rgba(47,74,168,.16)',colorName:'Azul‑escuro, índigo ou anil',colorNote:'no manuscrito: azul índigo, intuição',thz:[600,670],rays:'96',raysNote:'radiações',
+  element:'Luz',bija:'OM / AUM',bijaNote:'',tupi:'I',pos:[150,56],
+  location:'Sobre a fronte, entre as sobrancelhas. Nas tradições orientais, o “terceiro olho”: enxergar adiante, rompendo as limitações impostas pela matéria.',
+  body:'Glândula hipófise (pituitária), que coordena o sistema neuropsicoimunoendócrino, traduzindo em comandos orgânicos aquilo que foi percebido e sentido, comunicação efetivada pela tireoide, a ela subordinada.',
+  organs:['Hipófise (pituitária)','Córtex encefálico','Sistema nervoso','Glândulas endócrinas','Visão, audição e tato'],
+  summary:'Também conhecido como centro cerebral, conforme André Luiz. Centro contíguo ao coronário, com influência decisiva sobre os demais: governa o córtex encefálico na sustentação dos sentidos, marca a atividade das glândulas endócrinas e administra o sistema nervoso.',
+  extra:'“Clareando nosso olhar e ampliando‑o para além das aparências.” (Domingos Vaz do Cabo)',
+  quotes:[
+   {t:'Centro contíguo ao coronário, com influência decisiva sobre os demais; governa o córtex encefálico na sustentação dos sentidos, marca a atividade das glândulas endócrinas e administra o sistema nervoso.',s:EDM+', 1ª parte, cap. 2, “Corpo espiritual”, item “Centros vitais”'},
+   {t:'Ordena percepções que, no corpo físico, correspondem à visão, audição e tato, além de processos da inteligência ligados à palavra, cultura, arte e saber.',s:ETC},
+   {t:'No centro cerebral encontra‑se, segundo a descrição de Clarêncio, o comando do núcleo endócrino relacionado aos poderes psíquicos.',s:ETC},
+   {t:'As células relacionadas ao centro cerebral são descritas como auxiliares da inteligência e elementos de ligação.',s:EDM+', 1ª parte, cap. 5, “Células e Corpo Espiritual”'}
+  ]},
+ {id:'laringeo',ord:'5º chakra',name:'Laríngeo',sanskrit:'Viśuddha',meaning:'“purificação”, que se dá pela transparência: sermos autênticos e fiéis a nós mesmos ao nos expressarmos',
+  color:'#2aa8c9',soft:'rgba(42,168,201,.16)',colorName:'Azul‑claro',colorNote:'variando entre o ciano e o turquesa',thz:[570,600],rays:'16',raysNote:'radiações',
+  element:'Éter / espaço',bija:'HAM',bijaNote:'',tupi:'E',pos:[150,104],
+  location:'Garganta, na região cervical.',
+  body:'Aparelho fonador (laringe e faringe), ouvidos, seios da face e glândula tireoide, que regula o metabolismo por meio de hormônios, comunicando às células a função necessária a cada momento.',
+  organs:['Laringe e faringe','Ouvidos','Seios da face','Tireoide','Timo e paratireoides (Clarêncio)'],
+  summary:'É o centro da expressão, da palavra, conforme André Luiz. A fala é o ar revestido de pensamento e emoção. Rege a expressão, a comunicação, a autenticidade e a verdade, seja por meio da arte, seja pela ética e transparência.',
+  extra:'',
+  quotes:[
+   {t:'Controla especialmente a respiração e a fonação.',s:EDM+', 1ª parte, cap. 2, “Corpo espiritual”'},
+   {t:'Preside aos fenômenos vocais e é relacionado, na exposição de Clarêncio, às atividades do timo, da tireoide e das paratireoides.',s:ETC},
+   {t:'As células desse setor são apresentadas como operárias da respiração e da fonação.',s:EDM+', 1ª parte, cap. 5, “Células e Corpo Espiritual”'}
+  ]},
+ {id:'cardiaco',ord:'4º chakra',name:'Cardíaco',sanskrit:'Anāhata',meaning:'“inatacável” ou “ileso”',
+  color:'#2e9b5f',soft:'rgba(46,155,95,.16)',colorName:'Verde',colorNote:'eventualmente, também rosa',thz:[530,570],rays:'12',raysNote:'radiações',
+  element:'Ar',bija:'YAM',bijaNote:'',tupi:'A',pos:[150,170],
+  location:'Na altura do coração.',
+  body:'Plexo nervoso cardíaco: abrange coração, pericárdio (membrana que reveste externamente o coração) e pleuras (membranas que revestem externamente o pulmão), conectando‑se à artéria aorta e à artéria pulmonar. Associa‑se também à glândula timo, cuja função inclui a produção de linfócitos T.',
+  organs:['Plexo cardíaco','Coração e pericárdio','Pleuras','Aorta e artéria pulmonar','Timo'],
+  summary:'Dirige a emotividade e a circulação das forças de base, sustentando os serviços da emoção e do equilíbrio geral.',
+  extra:'',
+  quotes:[
+   {t:'Dirige a emotividade e a circulação das forças de base.',s:EDM+', 1ª parte, cap. 2, “Corpo espiritual”'},
+   {t:'Sustenta os serviços da emoção e do equilíbrio geral.',s:ETC},
+   {t:'Na descrição das células e centros vitais, o setor cardíaco é diretamente relacionado ao trabalho da circulação.',s:EDM+', 1ª parte, cap. 5, “Células e Corpo Espiritual”'}
+  ]},
+ {id:'gastrico',ord:'3º chakra',name:'Gástrico | Solar',sanskrit:'Maṇipūra',meaning:'de mani (joia) e pura (cidade): “cidade das joias”, “joia brilhante” ou “joia resplandecente”',
+  color:'#e2b531',soft:'rgba(226,181,49,.18)',colorName:'Amarela',colorNote:'',thz:[500,530],rays:'10',raysNote:'radiações',
+  element:'Fogo',bija:'RAM',bijaNote:'',tupi:'O',pos:[150,218],
+  location:'Dois a três dedos acima do umbigo, sob o diafragma, na região conhecida como alto estômago.',
+  body:'Fígado, pâncreas, esôfago, estômago, intestino delgado e vesícula biliar, órgãos fundamentais do processo digestivo.',
+  organs:['Fígado','Pâncreas','Esôfago e estômago','Intestino delgado','Vesícula biliar e vias biliares'],
+  summary:'Representa a capacidade de metabolizar a matéria, convertendo‑a em energia vital para a ação física e mental. Por isso está ligado à vontade, ao poder de realização, à autodireção e à iniciativa.',
+  extra:'Ressalva de Domingos Vaz do Cabo: o centro do plexo solar está associado não apenas ao centro de força gástrico (plexo gástrico), mas também ao centro esplênico descrito por André Luiz. Ele opta por tratar o Manipura como centro único com dois aspectos complementares, o gástrico e o esplênico.',
+  quotes:[
+   {t:'É responsável pela penetração de alimentos e fluidos na organização.',s:ETC},
+   {t:'Responsabiliza‑se pela digestão e absorção dos alimentos, densos ou menos densos, considerados também como concentrados fluídicos que penetram a organização.',s:EDM+', 1ª parte, cap. 2, “Corpo espiritual”'},
+   {t:'As células relacionadas a esse centro são descritas como trabalhadoras da digestão e absorção.',s:EDM+', 1ª parte, cap. 5, “Células e Corpo Espiritual”'}
+  ]},
+ {id:'esplenico',ord:'Centro vital',name:'Esplênico',sanskrit:'—',meaning:'não indicado nas fontes reunidas; Domingos Vaz do Cabo o aborda como um dos dois aspectos complementares do Manipura Chakra',
+  color:'#ec7d2a',soft:'rgba(236,125,42,.16)',colorName:'Laranja (predominante)',colorNote:'cada uma das seis ondulações irradia uma cor intensa de força vital: vermelha, laranja, amarela, verde, azul e roxa (Motoyama)',thz:[480,500],rays:'6',raysNote:'radiações',
+  element:'—',bija:'—',bijaNote:'',tupi:'—',pos:[182,232],
+  location:'Logo abaixo da costela esquerda, na altura do baço.',
+  body:'Situado por correspondência na região do baço, regulando a distribuição e a circulação adequada dos recursos vitais.',
+  organs:['Baço','Sistema hemático','Volume e meio sanguíneo'],
+  summary:'Determina as atividades em que se exprime o sistema hemático, dentro das variações de meio e volume sanguíneo. Suas células são servidoras e guardiãs do tráfego e distribuição, reserva e defesa.',
+  extra:'A predominância da cor laranja é indicada por Décio Iandoli Júnior em “Da alma ao corpo físico”; as seis cores, por Hiroshi Motoyama em “Teoria dos Chakras”.',
+  quotes:[
+   {t:'Situado por correspondência na região do baço, regulando a distribuição e a circulação adequada dos recursos vitais.',s:ETC},
+   {t:'Determina as atividades em que se exprime o sistema hemático, dentro das variações de meio e volume sanguíneo.',s:EDM+', 1ª parte, cap. 2, “Corpo espiritual”'},
+   {t:'As células desse setor são descritas como servidoras e guardiãs do tráfego e distribuição, reserva e defesa.',s:EDM+', 1ª parte, cap. 5, “Células e Corpo Espiritual”'}
+  ]},
+ {id:'genesico',ord:'2º chakra',name:'Genésico',sanskrit:'Svādhiṣṭhāna',meaning:'“nosso lugar”',
+  color:'#e5651f',soft:'rgba(229,101,31,.16)',colorName:'Laranja',colorNote:'',thz:[480,500],rays:'6',raysNote:'radiações',
+  element:'Água',bija:'VAM',bijaNote:'',tupi:'U',pos:[150,272],
+  location:'Três dedos abaixo do umbigo, na região do baixo ventre.',
+  body:'Gônadas (ovários e testículos), sistema reprodutor feminino e masculino, além do sistema urinário e do intestino grosso.',
+  organs:['Gônadas (ovários e testículos)','Sistema reprodutor','Sistema urinário','Intestino grosso'],
+  summary:'Guia a modelagem de novas formas entre os homens e o estabelecimento de estímulos criadores voltados ao trabalho, à associação e à realização entre as almas. Nele se localiza o “santuário do sexo”, templo modelador de formas e estímulos.',
+  extra:'Domingos Vaz do Cabo entende “santuário do sexo” como referência à energia sexual como algo que transcende a mera função reprodutiva: força sagrada e criadora, potencialmente elevada e transformadora.',
+  quotes:[
+   {t:'Guia a modelagem de novas formas entre os homens e o estabelecimento de estímulos criadores voltados ao trabalho, à associação e à realização entre as almas.',s:EDM+', 1ª parte, cap. 2, “Corpo espiritual”'},
+   {t:'É apresentado como o centro em que se localiza o santuário do sexo, descrito como templo modelador de formas e estímulos.',s:ETC},
+   {t:'As células relacionadas ao centro genésico são apresentadas como funcionárias da reprodução (propiciando a reencarnação).',s:EDM+', 1ª parte, cap. 5, “Células e Corpo Espiritual”'}
+  ]},
+ {id:'basico',ord:'1º chakra',name:'Fundamental | Básico',sanskrit:'Mūlādhāra',meaning:'“raiz”, “base”, “fundamento”',
+  color:'#c9302c',soft:'rgba(201,48,44,.16)',colorName:'Vermelha',colorNote:'',thz:[400,480],rays:'4',raysNote:'radiações',
+  element:'Terra',bija:'LAM',bijaNote:'',tupi:'UG',pos:[150,322],
+  location:'Região do cóccix, na base da coluna vertebral.',
+  body:'Glândulas adrenais (suprarrenais) e coluna vertebral como um todo, com ênfase na região lombossacral, em sua base.',
+  organs:['Glândulas adrenais (suprarrenais)','Coluna vertebral','Região lombossacral'],
+  summary:'Trabalha principalmente na captação de energias vindas da terra. É fundamental para a manutenção da vitalidade do corpo físico e age sobre os instintos de sobrevivência.',
+  extra:'No manuscrito, também chamado de Raiz; cor vermelha, elemento terra.',
+  quotes:[]}
+];
+
+const $=s=>document.querySelector(s);
+let cur=0, tab='resumo';
+
+/* ---- pontos na figura ---- */
+const dots=$('#dots');
+CENTERS.forEach((c,i)=>{
+  const g=document.createElementNS('http://www.w3.org/2000/svg','g');
+  g.setAttribute('class','center-dot'); g.setAttribute('tabindex','0'); g.setAttribute('role','button');
+  g.setAttribute('aria-label',c.name); g.dataset.i=i;
+  const [x,y]=c.pos; const right = c.id!=='esplenico';
+  const lx = c.id==='esplenico' ? x+16 : x+22;
+  g.innerHTML=`<circle class="ring" cx="${x}" cy="${y}" r="18" stroke="${c.color}"/>
+    <circle cx="${x}" cy="${y}" r="26" fill="${c.color}" opacity=".10"/>
+    <circle class="core" cx="${x}" cy="${y}" r="8" fill="${c.color}"/>
+    <text x="${lx}" y="${y+4}">${c.name.split(' |')[0]}</text>`;
+  g.addEventListener('click',()=>select(i));
+  g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select(i);}});
+  dots.appendChild(g);
+});
+
+/* ---- painel ---- */
+function select(i,opts={}){
+  cur=(i+CENTERS.length)%CENTERS.length; const c=CENTERS[cur];
+  document.querySelectorAll('.center-dot').forEach(d=>d.classList.toggle('active',+d.dataset.i===cur));
+  const panel=$('#panel'); panel.style.setProperty('--c',c.color); panel.style.setProperty('--c-soft',c.soft);
+  $('#p-num').textContent=c.ord;
+  $('#p-title').textContent=c.name;
+  $('#p-sanskrit').innerHTML= c.sanskrit==='—' ? `<em>Sem nome em sânscrito nas fontes reunidas</em>` : `${c.sanskrit} <em>· ${c.meaning}</em>`;
+  $('#p-chips').innerHTML=`
+    <span class="chip"><span class="sw"></span>${c.colorName}</span>
+    <span class="chip"><span class="lbl">Frequência</span>${c.thz[0]} a ${c.thz[1]} THz</span>
+    <span class="chip"><span class="lbl">Radiações</span>${c.rays}</span>
+    ${c.element!=='—'?`<span class="chip"><span class="lbl">Elemento</span>${c.element}</span>`:''}`;
+  $('#tp-resumo').innerHTML=`
+    <div class="facts">
+      <div class="fact"><div class="k">Radiações</div><div class="v big">${c.rays}</div><div style="font-size:.82rem;color:var(--muted)">${c.raysNote}</div></div>
+      <div class="fact"><div class="k">Cor</div><div class="v">${c.colorName}</div>${c.colorNote?`<div style="font-size:.82rem;color:var(--muted)">${c.colorNote}</div>`:''}</div>
+      <div class="fact"><div class="k">Frequência</div><div class="v big">${c.thz[0]}–${c.thz[1]}<span style="font-size:1rem;color:var(--muted)"> THz</span></div></div>
+      <div class="fact"><div class="k">Localização</div><div class="v" style="font-size:.95rem">${c.location}</div></div>
+    </div>
+    <div class="prose"><p>${c.summary}</p>${c.sanskrit!=='—'?`<p><strong>${c.sanskrit}</strong> significa ${c.meaning}.</p>`:`<p>${c.meaning[0].toUpperCase()+c.meaning.slice(1)}.</p>`}</div>
+    ${c.extra?`<div class="note">${c.extra}</div>`:''}`;
+  $('#tp-corpo').innerHTML=`
+    <div class="prose"><p class="eyebrow" style="margin-bottom:6px">Correlação com o corpo físico</p><p>${c.body}</p></div>
+    <div class="organ-list">${c.organs.map(o=>`<span>${o}</span>`).join('')}</div>
+    <div class="note" style="margin-top:22px"><strong>Localização.</strong> ${c.location}</div>`;
+  $('#tp-fontes').innerHTML= c.quotes.length ? `<div class="quotes">${c.quotes.map(q=>`<div class="q"><p>“${q.t}”</p><cite>${q.s}</cite></div>`).join('')}</div>`
+    : `<div class="prose"><p>O material reunido descreve este centro a partir de <em>${SPA}</em>, sem transcrição direta das obras de André Luiz.</p></div>`;
+  const isSil = c.bija.startsWith('Silêncio');
+  $('#tp-som').innerHTML= c.bija==='—' ? `<div class="prose"><p>O manuscrito dos sons‑semente contempla os sete chakras clássicos; o centro esplênico não recebe som próprio. Como aspecto complementar do Manipura, compartilha a faixa do laranja (480 a 500 THz).</p></div>` : `
+    <div class="facts">
+      <div class="fact"><div class="k">Som‑semente (bija)</div><div class="v big">${c.bija}</div>${c.bijaNote?`<div style="font-size:.82rem;color:var(--muted)">${c.bijaNote}</div>`:''}</div>
+      <div class="fact"><div class="k">Som em tupi‑guarani</div><div class="v big">${c.tupi}</div></div>
+      <div class="fact"><div class="k">Elemento</div><div class="v">${c.element}</div></div>
+      <div class="fact"><div class="k">Faixa</div><div class="v big">${c.thz[0]}–${c.thz[1]}<span style="font-size:1rem;color:var(--muted)"> THz</span></div></div>
+    </div>
+    <div class="prose"><p>${isSil?'Para o coronário o manuscrito indica o silêncio, a ressonância contínua do OM.':`Entoar <strong>${c.bija}</strong> (ou a vogal <strong>${c.tupi}</strong>, em tupi‑guarani) é a prática anotada para alinhar, ativar e desbloquear este centro.`} A faixa de 432 a 528 THz é indicada no manuscrito para meditação${(c.thz[0]<528&&c.thz[1]>432)?', e este centro está dentro dela':''}.</p></div>`;
+  document.querySelectorAll('.spec-svg .band').forEach(b=>b.setAttribute('stroke-width', b.dataset.id===c.id?3:0));
+  if(!opts.silent){ try{history.replaceState(null,'','#'+c.id);}catch(e){} }
+  if(opts.scroll){ $('#panel').scrollIntoView({behavior:'smooth',block:'start'}); }
+}
+$('#prev').addEventListener('click',()=>select(cur-1));
+$('#next').addEventListener('click',()=>select(cur+1));
+document.addEventListener('keydown',e=>{
+  if(e.target.matches('input,textarea'))return;
+  if(e.key==='ArrowLeft'||e.key==='ArrowUp'){select(cur-1);} if(e.key==='ArrowRight'||e.key==='ArrowDown'){select(cur+1);}
+});
+$('#tabs').addEventListener('click',e=>{
+  const b=e.target.closest('.tab'); if(!b)return; tab=b.dataset.tab;
+  document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t===b));
+  document.querySelectorAll('.tabpanel').forEach(p=>p.hidden=p.dataset.panel!==tab);
+});
+
+/* ---- espectro em proporção real ---- */
+(function(){
+  const svg=$('#specsvg'), W=1000, L=40, R=960, min=400, max=750, x=v=>L+(v-min)/(max-min)*(R-L);
+  const seven=CENTERS.filter(c=>c.id!=='esplenico').slice().reverse(); // básico → coronário
+  let h='';
+  // faixa de meditação
+  h+=`<rect x="${x(432)}" y="38" width="${x(528)-x(432)}" height="8" fill="var(--accent)" opacity=".55" rx="2"/>
+      <text class="med" x="${(x(432)+x(528))/2}" y="30" text-anchor="middle">meditação · 432 – 528 THz</text>`;
+  seven.forEach(c=>{
+    const a=x(c.thz[0]), b=x(c.thz[1]);
+    h+=`<rect class="band" data-id="${c.id}" x="${a}" y="56" width="${b-a}" height="54" fill="${c.color}" stroke="var(--fg)" stroke-width="0"/>`;
+    const cx=(a+b)/2, lbl=c.name.split(' |')[0];
+    h+=`<text class="band-lbl" data-id="${c.id}" x="${cx}" y="134" text-anchor="middle">${lbl}</text>
+        <text class="tick" x="${cx}" y="150" text-anchor="middle">${c.sanskrit.replace(/[̀-ͯ]/g,'')}</text>
+        <text class="tick" x="${cx}" y="166" text-anchor="middle">${c.rays} rad.</text>`;
+  });
+  // esplênico: marcador sobre a faixa laranja
+  h+=`<path class="band" data-id="esplenico" d="M${x(490)} 56 l-7 -10 h14 z" fill="#ec7d2a"/>`;
+  // eixo e ticks
+  h+=`<line class="axis" x1="${L}" x2="${R}" y1="112" y2="112"/>`;
+  [400,480,500,530,570,600,670,750].forEach(v=>{
+    h+=`<line class="axis" x1="${x(v)}" x2="${x(v)}" y1="110" y2="118"/><text class="tick" x="${x(v)}" y="190" text-anchor="middle">${v}</text>`;
+  });
+  h+=`<text class="tick" x="${R}" y="208" text-anchor="end">THz →  maior frequência vibratória</text>
+      <text class="tick" x="${L}" y="208">← menor frequência</text>`;
+  svg.innerHTML=h;
+  svg.addEventListener('click',e=>{const t=e.target.closest('[data-id]'); if(!t)return; select(CENTERS.findIndex(c=>c.id===t.dataset.id),{scroll:true});});
+})();
+
+/* ---- sons-semente ---- */
+$('#bijas').innerHTML=CENTERS.filter(c=>c.bija!=='—').slice().reverse().map(c=>`
+  <div class="bija" style="--c:${c.color}" data-id="${c.id}" tabindex="0" role="button" aria-label="${c.name}: ${c.bija}">
+    <div class="snd">${c.bija.startsWith('Silêncio')?'OM':c.bija}<small>${c.tupi!=='—'?'/ '+c.tupi:''}</small></div>
+    ${c.bija.startsWith('Silêncio')?'<div class="el">silêncio · ressonância contínua</div>':''}
+    <div class="nm">${c.sanskrit.replace(/[̀-ͯ]/g,'')}</div>
+    <div class="el">${c.name.split(' |')[0]} · ${c.element.toLowerCase()}</div>
+    <div class="thz">${c.thz[0]} a ${c.thz[1]} THz</div>
+    <div class="rad">${c.rays} radiações</div>
+  </div>`).join('');
+$('#bijas').addEventListener('click',e=>{const t=e.target.closest('[data-id]'); if(t)select(CENTERS.findIndex(c=>c.id===t.dataset.id),{scroll:true});});
+$('#bijas').addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const t=e.target.closest('[data-id]'); if(t){e.preventDefault();select(CENTERS.findIndex(c=>c.id===t.dataset.id),{scroll:true});}});
+
+/* ---- quadro ---- */
+$('#tbl tbody').innerHTML=CENTERS.map(c=>`
+  <tr data-id="${c.id}" tabindex="0">
+    <th><span class="dot" style="background:${c.color}"></span>${c.name}</th>
+    <td>${c.sanskrit}</td>
+    <td class="num">${c.rays}${c.id==='coronario'?' + núcleo de 12':''}</td>
+    <td>${c.colorName}<br><span style="color:var(--muted);font-variant-numeric:tabular-nums">${c.thz[0]} – ${c.thz[1]} THz</span></td>
+    <td>${c.location}</td>
+    <td>${c.organs.join(', ')}</td>
+  </tr>`).join('');
+$('#tbl tbody').addEventListener('click',e=>{const t=e.target.closest('tr[data-id]'); if(t)select(CENTERS.findIndex(c=>c.id===t.dataset.id),{scroll:true});});
+
+/* ---- início ---- */
+(function(){
+  const h=(location.hash||'').slice(1); const i=CENTERS.findIndex(c=>c.id===h);
+  select(i>=0?i:0,{silent:true});
+})();
+</script>
+
+</body></html>
